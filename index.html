@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mom's MIND Diet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a3a52;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .week-selector {
+            text-align: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .week-selector button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .week-selector button:hover {
+            background-color: #0052a3;
+        }
+        
+        .week-display {
+            text-align: center;
+            font-size: 18px;
+            color: #1a3a52;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .day-tabs {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .day-tab {
+            padding: 12px;
+            background-color: #e6f0ff;
+            border: 2px solid #0066cc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a3a52;
+            transition: all 0.3s;
+        }
+        
+        .day-tab.active {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .day-tab:hover {
+            background-color: #0052a3;
+            color: white;
+        }
+        
+        .category-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .category-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .healthy {
+            background-color: #2d7a3e;
+        }
+        
+        .unhealthy {
+            background-color: #cc3333;
+        }
+        
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+        
+        .item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-name {
+            flex: 1;
+            color: #1a3a52;
+            font-weight: 500;
+        }
+        
+        .item-goal {
+            color: #666;
+            font-size: 14px;
+            margin-right: 15px;
+            min-width: 120px;
+            text-align: right;
+        }
+        
+        .counter {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .counter button {
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            border: 2px solid #0066cc;
+            background-color: white;
+            color: #0066cc;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        
+        .counter button:hover {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .counter-display {
+            width: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #2d7a3e;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .progress-fill.warning {
+            background-color: #ff9800;
+        }
+        
+        .progress-fill.danger {
+            background-color: #cc3333;
+        }
+        
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        
+        .summary-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a3a52;
+            margin-bottom: 15px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-status {
+            font-weight: bold;
+        }
+        
+        .status-good {
+            color: #2d7a3e;
+        }
+        
+        .status-warning {
+            color: #ff9800;
+        }
+        
+        .status-bad {
+            color: #cc3333;
+        }
+        
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .button-group button {
+            padding: 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .reset-btn {
+            background-color: #ff9800;
+        }
+        
+        .reset-btn:hover {
+            background-color: #e68900;
+        }
+        
+        .clear-week-btn {
+            background-color: #cc3333;
+        }
+        
+        .clear-week-btn:hover {
+            background-color: #990000;
+        }
+        
+        @media print {
+            .week-selector, .button-group {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Mom's MIND Diet</h1>
+    
+    <div class="week-selector">
+        <button onclick="previousWeek()">Previous Week</button>
+        <button onclick="currentWeek()">This Week</button>
+        <button onclick="nextWeek()">Next Week</button>
+        <div class="week-display" id="weekDisplay"></div>
+    </div>
+    
+    <div class="day-tabs" id="dayTabs"></div>
+    
+    <div id="contentArea"></div>
+    
+    <div class="summary" id="summary"></div>
+    
+    <div class="button-group">
+        <button class="reset-btn" onclick="resetDay()">Reset Today</button>
+        <button class="clear-week-btn" onclick="clearWeek()">Clear Week</button>
+    </div>
+
+    <script>
+        const HEALTHY_FOODS = {
+            'Green Leafy Vegetables': { goal: 6, unit: 'week', servings: 'servings/week' },
+            'Other Vegetables': { goal: 7, unit: 'week', servings: 'servings/week (1/day)' },
+            'Berries': { goal: 2, unit: 'week', servings: 'servings/week' },
+            'Nuts': { goal: 5, unit: 'week', servings: 'servings/week' },
+            'Olive Oil': { goal: 7, unit: 'week', servings: 'days/week' },
+            'Whole Grains': { goal: 21, unit: 'week', servings: 'servings/week (3/day)' },
+            'Beans/Legumes': { goal: 3.5, unit: 'week', servings: 'servings/week' },
+            'Fish': { goal: 1, unit: 'week', servings: 'servings/week' },
+            'Poultry': { goal: 2, unit: 'week', servings: 'servings/week' }
+        };
+        
+        const UNHEALTHY_FOODS = {
+            'Butter/Margarine': { goal: 7, unit: 'week', servings: 'tablespoons/week (max)' },
+            'Cheese': { goal: 1, unit: 'week', servings: 'servings/week (max)' },
+            'Red Meat': { goal: 4, unit: 'week', servings: 'servings/week (max)' },
+            'Fried Food': { goal: 1, unit: 'week', servings: 'servings/week (max)' },
+            'Pastries & Sweets': { goal: 5, unit: 'week', servings: 'servings/week (max)' }
+        };
+        
+        let currentWeekStart = getMonday(new Date());
+        let selectedDay = new Date();
+        
+        function getMonday(date) {
+            const d = new Date(date);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            return new Date(d.setDate(diff));
+        }
+        
+        function formatDate(date) {
+            return date.toISOString().split('T')[0];
+        }
+        
+        function getWeekKey() {
+            return formatDate(currentWeekStart);
+        }
+        
+        function loadData() {
+            const saved = localStorage.getItem('mindDietData');
+            return saved ? JSON.parse(saved) : {};
+        }
+        
+        function saveData(data) {
+            localStorage.setItem('mindDietData', JSON.stringify(data));
+        }
+        
+        function getOrCreateWeek() {
+            const data = loadData();
+            const weekKey = getWeekKey();
+            
+            if (!data[weekKey]) {
+                data[weekKey] = {};
+                for (let i = 0; i < 7; i++) {
+                    const date = new Date(currentWeekStart);
+                    date.setDate(date.getDate() + i);
+                    const dateKey = formatDate(date);
+                    data[weekKey][dateKey] = {};
+                    
+                    Object.keys(HEALTHY_FOODS).forEach(food => {
+                        data[weekKey][dateKey][food] = 0;
+                    });
+                    Object.keys(UNHEALTHY_FOODS).forEach(food => {
+                        data[weekKey][dateKey][food] = 0;
+                    });
+                }
+                saveData(data);
+            }
+            return data[weekKey];
+        }
+        
+        function previousWeek() {
+            currentWeekStart = new Date(currentWeekStart);
+            currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+            selectedDay = new Date(currentWeekStart);
+            render();
+        }
+        
+        function nextWeek() {
+            currentWeekStart = new Date(currentWeekStart);
+            currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+            selectedDay = new Date(currentWeekStart);
+            render();
+        }
+        
+        function currentWeek() {
+            currentWeekStart = getMonday(new Date());
+            selectedDay = new Date();
+            render();
+        }
+        
+        function selectDay(offset) {
+            selectedDay = new Date(currentWeekStart);
+            selectedDay.setDate(selectedDay.getDate() + offset);
+            render();
+        }
+        
+        function updateCount(food, delta) {
+            const data = loadData();
+            const weekKey = getWeekKey();
+            const dayKey = formatDate(selectedDay);
+            
+            if (!data[weekKey]) getOrCreateWeek();
+            
+            data[weekKey][dayKey][food] = Math.max(0, (data[weekKey][dayKey][food] || 0) + delta);
+            saveData(data);
+            render();
+        }
+        
+        function resetDay() {
+            if (confirm('Reset today\'s entries?')) {
+                const data = loadData();
+                const weekKey = getWeekKey();
+                const dayKey = formatDate(selectedDay);
+                
+                if (data[weekKey] && data[weekKey][dayKey]) {
+                    Object.keys(data[weekKey][dayKey]).forEach(food => {
+                        data[weekKey][dayKey][food] = 0;
+                    });
+                    saveData(data);
+                    render();
+                }
+            }
+        }
+        
+        function clearWeek() {
+            if (confirm('Clear entire week?')) {
+                const data = loadData();
+                delete data[getWeekKey()];
+                saveData(data);
+                render();
+            }
+        }
+        
+        function getWeekTotal(food) {
+            const data = loadData();
+            const weekKey = getWeekKey();
+            let total = 0;
+            
+            if (data[weekKey]) {
+                for (let i = 0; i < 7; i++) {
+                    const date = new Date(currentWeekStart);
+                    date.setDate(date.getDate() + i);
+                    const dateKey = formatDate(date);
+                    total += data[weekKey][dateKey][food] || 0;
+                }
+            }
+            return total;
+        }
+        
+        function getDayCount(food) {
+            const data = loadData();
+            const weekKey = getWeekKey();
+            const dayKey = formatDate(selectedDay);
+            
+            if (data[weekKey] && data[weekKey][dayKey]) {
+                return data[weekKey][dayKey][food] || 0;
+            }
+            return 0;
+        }
+        
+        function renderDayTabs() {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            let html = '';
+            
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(currentWeekStart);
+                date.setDate(date.getDate() + i);
+                const isSelected = formatDate(date) === formatDate(selectedDay);
+                
+                html += `<button class="day-tab ${isSelected ? 'active' : ''}" onclick="selectDay(${i})">${days[i]}</button>`;
+            }
+            
+            document.getElementById('dayTabs').innerHTML = html;
+        }
+        
+        function renderContent() {
+            getOrCreateWeek();
+            let html = '';
+            
+            // Healthy Foods
+            html += '<div class="category-section">';
+            html += '<div class="category-title healthy">Healthy Foods to Eat</div>';
+            
+            Object.entries(HEALTHY_FOODS).forEach(([food, info]) => {
+                const count = getDayCount(food);
+                const weekTotal = getWeekTotal(food);
+                const progress = Math.min(100, (weekTotal / info.goal) * 100);
+                
+                html += `
+                    <div class="item">
+                        <div class="item-name">${food}</div>
+                        <div class="item-goal">Goal: ${info.goal} ${info.servings}</div>
+                        <div class="counter">
+                            <button onclick=“updateCount(‘${food}’, -1)”>-</button>
+                            <div class="counter-display">${count}</div>
+                            <button onclick="updateCount('${food}', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill ${progress > 100 ? 'warning' : ''}" style="width: ${progress}%">
+                            ${weekTotal}/${info.goal}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            
+            // Unhealthy Foods
+            html += '<div class="category-section">';
+            html += '<div class="category-title unhealthy">Foods to Limit</div>';
+            
+            Object.entries(UNHEALTHY_FOODS).forEach(([food, info]) => {
+                const count = getDayCount(food);
+                const weekTotal = getWeekTotal(food);
+                const progress = Math.min(100, (weekTotal / info.goal) * 100);
+                const fillClass = weekTotal > info.goal ? 'danger' : (weekTotal >= info.goal * 0.8 ? 'warning' : '');
+                
+                html += `
+                    <div class="item">
+                        <div class="item-name">${food}</div>
+                        <div class="item-goal">Max: ${info.goal} ${info.servings}</div>
+                        <div class="counter">
+                            <button onclick=“updateCount(‘${food}’, -1)”>-</button>
+                            <div class="counter-display">${count}</div>
+                            <button onclick="updateCount('${food}', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill ${fillClass}" style="width: ${progress}%">
+                            ${weekTotal}/${info.goal}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            
+            document.getElementById('contentArea').innerHTML = html;
+        }
+        
+        function renderSummary() {
+            let html = '<div class="summary-title">Weekly Summary</div>';
+            
+            Object.entries(HEALTHY_FOODS).forEach(([food, info]) => {
+                const weekTotal = getWeekTotal(food);
+                const status = weekTotal >= info.goal ? 'good' : 'warning';
+                html += `
+                    <div class="summary-item">
+                        <span>${food}</span>
+                        <span class="summary-status status-${status}">${weekTotal}/${info.goal}</span>
+                    </div>
+                `;
+            });
+            
+            html += '<br>';
+            
+            Object.entries(UNHEALTHY_FOODS).forEach(([food, info]) => {
+                const weekTotal = getWeekTotal(food);
+                const status = weekTotal <= info.goal ? 'good' : 'bad';
+                html += `
+                    <div class="summary-item">
+                        <span>${food}</span>
+                        <span class="summary-status status-${status}">${weekTotal}/${info.goal}</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('summary').innerHTML = html;
+        }
+        
+        function renderWeekDisplay() {
+            const endDate = new Date(currentWeekStart);
+            endDate.setDate(endDate.getDate() + 6);
+            
+            const options = { month: 'short', day: 'numeric' };
+            const startStr = currentWeekStart.toLocaleDateString('en-US', options);
+            const endStr = endDate.toLocaleDateString('en-US', options);
+            
+            document.getElementById('weekDisplay').textContent = `Week of ${startStr} - ${endStr}`;
+        }
+        
+        function render() {
+            renderWeekDisplay();
+            renderDayTabs();
+            renderContent();
+            renderSummary();
+        }
+        
+        // Initialize
+        currentWeek();
+    </script>
+</body>
+</html>
